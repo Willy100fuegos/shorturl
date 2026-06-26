@@ -1,0 +1,14 @@
+Options -Indexes
+RewriteEngine On
+
+# 1. Forzar HTTPS (la regla que ya tenías)
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 2. Reglas del motor ShortURL (las que faltaban)
+# Si es un archivo o directorio real (ej. index.php, login.php), NO lo redirigimos
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Capturamos el alias (ej. /rastreo) y lo enviamos a la lógica interna
+RewriteRule ^([a-zA-Z0-9_-]+)$ redirect.php?c=$1 [L,QSA]

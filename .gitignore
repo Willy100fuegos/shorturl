@@ -1,0 +1,32 @@
+## Git ignore for SESCA.ME
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# PHP / Composer
+vendor/
+composer.lock
+.env
+
+# Sensitive configuration (do NOT commit)
+db.php
+login.php
+architecture_map.md
+
+# Logs & temporary files
+*.log
+*.tmp
+
+# Build artifacts
+public/
+build/
+
+# Node (if used for assets)
+node_modules/
+package-lock.json
+
+# Miscellaneous
+*.bak
+*.swp
